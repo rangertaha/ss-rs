@@ -2,5 +2,33 @@
 name = "ss-rs"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "Socket statistics for Linux with ss's command line, output and filters, read over netlink sock_diag."
+authors = ["Rangertaha"]
+readme = "README.md"
+repository = "https://github.com/rangertaha/ss-rs"
+homepage = "https://rangertaha.github.io/ss-rs/"
+documentation = "https://docs.rs/ss-rs"
+keywords = ["ss", "socket", "netlink", "netstat", "network"]
+categories = ["command-line-utilities", "network-programming", "os::linux-apis"]
+exclude = ["docs/", "scripts/", ".github/"]
+
+[lib]
+name = "ss_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ss-rs"
+path = "src/main.rs"
 
 [dependencies]
+clap = { version = "4", default-features = false, features = ["std", "help"] }
+clap_complete = "4"
+clap_mangen = "0.3"
+libc = "0.2"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dev-dependencies]
+assert_cmd = "2"
+
