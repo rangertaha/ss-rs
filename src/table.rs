@@ -109,8 +109,13 @@ pub fn render(cols: &[Column], rows: &[Vec<String>], screen: Option<usize>) -> S
     let w = widths(cols, rows, screen);
     let enabled: Vec<usize> = (0..cols.len()).filter(|&i| cols[i].enabled).collect();
     let mut out = String::new();
+    // iproute2 7.3 and later don't pad the column just before the extended
+    // info (-e, -i, -m, ...) when a row has some.
+    let before_ext = enabled.len().checked_sub(2);
     for row in rows {
         let mut started = false;
+        let has_ext =
+            enabled.len() >= 2 && row.get(enabled.len() - 1).is_some_and(|f| !f.is_empty());
         for (k, &i) in enabled.iter().enumerate() {
             let field = row.get(k).map(String::as_str).unwrap_or("");
             let mut printed = 0;
@@ -126,7 +131,8 @@ pub fn render(cols: &[Column], rows: &[Vec<String>], screen: Option<usize>) -> S
             }
             out.push_str(field);
             printed += field.len();
-            if cols[i].align == Align::Left && w[i] > printed {
+            if cols[i].align == Align::Left && w[i] > printed && !(has_ext && Some(k) == before_ext)
+            {
                 out.extend(std::iter::repeat_n(' ', w[i] - printed));
             }
         }
