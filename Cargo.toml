@@ -1,5 +1,6 @@
 [package]
-name = "ss-rs"
+# `ss-rs` is taken on crates.io; the command keeps that name.
+name = "ss-rs-cli"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
@@ -9,7 +10,7 @@ authors = ["Rangertaha"]
 readme = "README.md"
 repository = "https://github.com/rangertaha/ss-rs"
 homepage = "https://rangertaha.github.io/ss-rs/"
-documentation = "https://docs.rs/ss-rs"
+documentation = "https://docs.rs/ss-rs-cli"
 keywords = ["ss", "socket", "netlink", "netstat", "network"]
 categories = ["command-line-utilities", "network-programming", "os::linux-apis"]
 exclude = ["docs/", "scripts/", ".github/"]
@@ -33,6 +34,7 @@ serde_json = { version = "1", features = ["preserve_order"] }
 assert_cmd = "2"
 
 [package.metadata.deb]
+name = "ss-rs"
 maintainer = "Rangertaha"
 copyright = "2026 Rangertaha"
 license-file = ["LICENSE", "0"]
@@ -51,6 +53,7 @@ assets = [
 ]
 
 [package.metadata.generate-rpm]
+name = "ss-rs"
 assets = [
     { source = "target/release/ss-rs", dest = "/usr/bin/ss-rs", mode = "755" },
     { source = "README.md", dest = "/usr/share/doc/ss-rs/README.md", mode = "644" },

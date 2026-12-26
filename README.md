@@ -3,7 +3,7 @@
 [![Build](https://github.com/rangertaha/ss-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/ss-rs/actions/workflows/release.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https://rangertaha.github.io/ss-rs/coverage.json)](https://rangertaha.github.io/ss-rs/)
 [![Release](https://img.shields.io/github/v/release/rangertaha/ss-rs)](https://github.com/rangertaha/ss-rs/releases/latest)
-[![crates.io](https://img.shields.io/crates/v/ss-rs.svg)](https://crates.io/crates/ss-rs)
+[![crates.io](https://img.shields.io/crates/v/ss-rs-cli.svg)](https://crates.io/crates/ss-rs-cli)
 [![Docs](https://img.shields.io/badge/docs-site-blue.svg)](https://rangertaha.github.io/ss-rs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
@@ -51,7 +51,7 @@ sudo rpm -i ss-rs-0.1.0-1.x86_64.rpm      # or .aarch64.rpm
 From crates.io:
 
 ```bash
-cargo install ss-rs
+cargo install ss-rs-cli    # installs the command `ss-rs`
 ```
 
 From source:
@@ -206,7 +206,7 @@ Differences:
 
 The docs site at https://rangertaha.github.io/ss-rs/ goes live once Pages
 publishes from a version tag. The library API is documented on
-[docs.rs](https://docs.rs/ss-rs). See also
+[docs.rs](https://docs.rs/ss-rs-cli). See also
 [CONTRIBUTING.md](CONTRIBUTING.md) and the [CHANGELOG](CHANGELOG.md).
 
 ## TODO
