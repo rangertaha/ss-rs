@@ -1,14 +1,12 @@
 # ss-rs
 
 [![Build](https://github.com/rangertaha/ss-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/ss-rs/actions/workflows/release.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https://rangertaha.github.io/ss-rs/coverage.json)](https://rangertaha.github.io/ss-rs/)
-[![Release](https://img.shields.io/github/v/release/rangertaha/ss-rs)](https://github.com/rangertaha/ss-rs/releases/latest)
 [![crates.io](https://img.shields.io/crates/v/ss-rs-cli.svg)](https://crates.io/crates/ss-rs-cli)
-[![Docs](https://img.shields.io/badge/docs-site-blue.svg)](https://rangertaha.github.io/ss-rs/)
+[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
 [![Dependencies](https://deps.rs/repo/github/rangertaha/ss-rs/status.svg)](https://deps.rs/repo/github/rangertaha/ss-rs)
-[![Downloads](https://img.shields.io/github/downloads/rangertaha/ss-rs/total)](https://github.com/rangertaha/ss-rs/releases)
+[![Downloads](https://img.shields.io/crates/d/ss-rs-cli.svg)](https://crates.io/crates/ss-rs-cli)
 [![Stars](https://img.shields.io/github/stars/rangertaha/ss-rs)](https://github.com/rangertaha/ss-rs/stargazers)
 
 A Rust rewrite of iproute2's `ss` for Linux. It lists sockets the way ss
@@ -37,6 +35,14 @@ and some details (other users' cgroups, for example) need privileges.
 
 ## Installation
 
+From crates.io:
+
+```bash
+cargo install ss-rs-cli    # installs the command `ss-rs`
+```
+
+There is no GitHub release yet. Until there is one, build the packages below with `make deb rpm` (needs cargo-deb and cargo-generate-rpm).
+
 Download the `.deb`, `.rpm` or tarball for x86_64 or aarch64 from the
 [Releases](https://github.com/rangertaha/ss-rs/releases) page. All of them
 hold a static binary, so they install on any distribution release. They
@@ -46,12 +52,6 @@ include the man page and bash, zsh and fish completions.
 sudo dpkg -i ss-rs_0.1.0-1_amd64.deb      # or _arm64.deb
 # or
 sudo rpm -i ss-rs-0.1.0-1.x86_64.rpm      # or .aarch64.rpm
-```
-
-From crates.io:
-
-```bash
-cargo install ss-rs-cli    # installs the command `ss-rs`
 ```
 
 From source:

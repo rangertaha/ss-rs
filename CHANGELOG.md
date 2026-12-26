@@ -39,5 +39,5 @@ All notable changes to this project are kept here. The format follows
 - .deb, .rpm and tarballs for x86_64 and aarch64, all with a static musl
   binary, a man page and bash, zsh and fish completions.
 
-[Unreleased]: https://github.com/rangertaha/ss-rs/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/rangertaha/ss-rs/releases/tag/v0.1.0
+[Unreleased]: https://github.com/rangertaha/ss-rs/commits/main
+[0.1.0]: https://crates.io/crates/ss-rs-cli/0.1.0
