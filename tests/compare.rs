@@ -17,6 +17,27 @@ fn ss_available() -> bool {
         .is_ok_and(|o| o.status.success())
 }
 
+/// iproute2 before 7.3 pads the column in front of the extended info, and
+/// ss-rs follows 7.3.
+fn old_padding() -> bool {
+    let o = Command::new("ss").arg("-V").output().unwrap();
+    let v = String::from_utf8_lossy(&o.stdout).into_owned();
+    let mut n = v
+        .rsplit("iproute2-")
+        .next()
+        .unwrap_or("")
+        .split(|c: char| !c.is_ascii_digit())
+        .map(|p| p.parse::<u32>().unwrap_or(0));
+    (n.next().unwrap_or(0), n.next().unwrap_or(0)) < (7, 3)
+}
+
+fn squeeze(s: &str) -> String {
+    s.lines()
+        .map(|l| l.split_whitespace().collect::<Vec<_>>().join(" "))
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
 fn mask(s: &str) -> String {
     // The column padding follows the widest line, so it changes with the
     // masked values too: trailing spaces are dropped.
@@ -106,10 +127,14 @@ fn matches_iproute2_ss() {
     ];
     let rs = cargo_bin("ss-rs");
     let orig = std::path::PathBuf::from("ss");
+    let old = old_padding();
     let mut bad = Vec::new();
     for (opts, filter) in &cases {
-        let a = run(&orig, opts, filter);
-        let b = run(&rs, opts, filter);
+        let mut a = run(&orig, opts, filter);
+        let mut b = run(&rs, opts, filter);
+        if old {
+            (a.0, b.0) = (squeeze(&a.0), squeeze(&b.0));
+        }
         if a != b {
             bad.push(format!(
                 "ss {opts} '{filter}'\n--- ss (exit {})\n{}\n--- ss-rs (exit {})\n{}",
