@@ -3,7 +3,7 @@
 [![Build](https://github.com/rangertaha/ss-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/ss-rs/actions/workflows/release.yml)
 [![Release](https://img.shields.io/github/v/release/rangertaha/ss-rs)](https://github.com/rangertaha/ss-rs/releases/latest)
 [![crates.io](https://img.shields.io/crates/v/ss-rs-cli.svg)](https://crates.io/crates/ss-rs-cli)
-[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/)
+[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](https://rangertaha.github.io/ss-rs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
 [![Dependencies](https://deps.rs/repo/github/rangertaha/ss-rs/status.svg)](https://deps.rs/repo/github/rangertaha/ss-rs)
@@ -203,8 +203,8 @@ Differences:
 
 ## Documentation
 
-The docs site at https://rangertaha.github.io/ss-rs/ goes live once Pages
-publishes from a version tag. The library API is documented on
+The docs site is at
+https://rangertaha.github.io/ss-rs/. The library API is documented on
 [docs.rs](https://docs.rs/ss-rs-cli). See also
 [CONTRIBUTING.md](CONTRIBUTING.md) and the [CHANGELOG](CHANGELOG.md).
 
